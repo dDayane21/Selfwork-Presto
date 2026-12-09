@@ -1,0 +1,37 @@
+  *{
+    font-family: 'Forum', sans-serif;
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4{
+    font-family: 'DM Sans', sans-serif;
+}
+
+:root{
+    --blue: rgb(85, 133, 181);
+    --black: rgb(33, 37, 41);
+    --white: rgb(248, 249, 250); 
+}
+
+.bg-blue{
+    background-color: var(--blue);
+}
+
+.bg-black{
+    background-color: var(--black);
+}
+
+.bg-white{
+    background-color: var(--white);
+}
+
+.text-Blue{
+    color: var(--blue);
+}
+
+.text-black{
+    color: var(--black);
+}
+
+.text-white{
+    color: var(--white);
+}
