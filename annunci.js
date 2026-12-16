@@ -56,60 +56,80 @@ fetch('./annunci.json').then((response) => response.json()).then((data) => {
 
     showCards(data);
 
-    function filterByCategory(categoria){
-        if(categoria != 'All'){
-            let filtered = data.filter((annuncio)=> annuncio.category == categoria);
-            showCards(filtered);
-            }else{
-            showCards(data);
-        }
+   let radioButtons = document.querySelectorAll('.form-check-input');
+function filterByCategory(array){
+    // In questa funzione ho bisogno di ottenere un nuovo array partendo da data e gli elementi del nuovo array dovranno soddisfare la condizione per la quale la loro category sia uguale alla categoria che stiamo passando alla funzione
+
+    // La categoria voglio trovarla partendo dalla lista di tutti i bottoni e usare il metodo .find() array su questa lista. La condizione da utilizzare e' il bottone che possiede l'attributo checked
+    let arrayFromNodeList = Array.from(radioButtons);
+    let button = arrayFromNodeList.find( (bottone)=> bottone.checked );
+    let categoria = button.id;
+
+    // Alternativa rapida per fare la stessa cosa:
+    // let categoria = Array.from(radioButtons).find( (bottone)=> bottone.checked ).id;
+
+    if(categoria != 'All'){
+        let filtered = array.filter( (annuncio)=> annuncio.category == categoria );
+        return filtered;
+
+    }else{
+        return array;
     }
 
-    let radioButtons = document.querySelectorAll('.form-check-input');
+}
 
-    radioButtons.forEach((button)=>{
+radioButtons.forEach( (button)=> {
     button.addEventListener('click', ()=>{
-        filterByCategory(button.id);
+        setPriceInput(filterByCategory(data));
+        globalFilter();
     })
 });
+
 
 let priceInput = document.querySelector('#priceInput');
 let priceValue = document.querySelector('#priceValue');
 
-function setPriceInput(){
-    let prices = data.map((annuncio)=> +annuncio.price);
+function setPriceInput(array){
+
+    let prices = array.map((annuncio)=> +annuncio.price);
     prices.sort((a, b)=> a - b);
     let maxPrice = Math.ceil(prices.pop());
     priceInput.max = maxPrice;
     priceInput.value = maxPrice;
-    priceValue.innerHTML = maxPrice;
-    
+    priceValue.innerHTML = `${maxPrice}€`;
     
 }
 
-setPriceInput();
+setPriceInput(filterByCategory(data));
 
-function filterByPrice(){
-    let filtered = data.filter((annuncio)=> +annuncio.price <= priceInput.value);
-    showCards(filtered);
+function filterByPrice(array){
+    let filtered = array.filter((annuncio)=> +annuncio.price <= priceInput.value);
+    return filtered;
 } 
 
 priceInput.addEventListener('input', ()=>{
-     priceValue.innerHTML =  priceInput.value;
-    filterByPrice();
+    priceValue.innerHTML = `${priceInput.value}€`;
+    globalFilter();
 });
 
 let wordInput = document.querySelector('#wordInput');
-function filterByWord(parola){
-    let filtered = data.filter( (annuncio)=> annuncio.name.toLowerCase().includes(parola.toLowerCase()) );
-    showCards(filtered);
+function filterByWord(array){
+    let filtered = array.filter( (annuncio)=> annuncio.name.toLowerCase().includes(wordInput.value.toLowerCase()) );
+    return filtered;
 }
 
 wordInput.addEventListener('input', ()=>{
-    filterByWord(wordInput.value);
+    globalFilter();
 });
 
+// Ad ogni evento devono scattare tutte e tre le funzioni di filtro.
+function globalFilter(){
+    let filteredByCategory = filterByCategory(data); // array filtrato per categoria
+    let filteredByCPrice = filterByPrice(filteredByCategory); // array filtrato sia per categoria sia per prezzo
+    let filteredByWord = filterByWord(filteredByCPrice); // array filtrato per categoria, per prezzo e parola
 
-
+    showCards(filteredByWord);
+}
 
 });
+
