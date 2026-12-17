@@ -35,7 +35,7 @@ function createInterval(n, element, time){
 
     let interval = setInterval(()=>{
     if(counter < n){
-        counter++
+        counter++;
         element.innerHTML = counter;
     }else{
         console.log('Adesso mi fermo');
@@ -63,7 +63,6 @@ let observer = new IntersectionObserver( (entries)=>{
 });
 
 observer.observe(firstNumber);
-
 
 let reviews = [
     {user: 'Mattia', description: 'Prodotti di buona fattura! Consiglio.', rank: 5},
@@ -104,9 +103,6 @@ stars.forEach((star, index) => {
         star.appendChild(icon);
     }
 });
-
-
-
 
 
 // Swiper (sempre dopo)
